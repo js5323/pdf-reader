@@ -1,0 +1,255 @@
+/* Chrome风格工具栏 */
+.pdf-toolbar {
+  background: linear-gradient(to bottom, #4a4a4a 0%, #3a3a3a 100%);
+  border-bottom: 1px solid #2a2a2a;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  min-height: 48px;
+}
+
+.pdf-toolbar.hidden {
+  transform: translateY(-100%);
+}
+
+.pdf-toolbar.visible {
+  transform: translateY(0);
+}
+
+/* 工具栏按钮 */
+.toolbar-btn {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  margin: 0 2px;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.toolbar-btn:active:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.toolbar-btn:disabled {
+  color: #9aa0a6;
+  cursor: not-allowed;
+}
+
+.toolbar-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 工具栏分隔符 */
+.toolbar-separator {
+  width: 1px;
+  height: 24px;
+  background-color: #5a5a5a;
+  margin: 0 8px;
+}
+
+/* 工具栏左侧 */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.document-info {
+  margin-left: 12px;
+}
+
+.document-name {
+  color: #e8eaed;
+  font-size: 13px;
+  font-weight: 400;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 工具栏中央 - 页面导航 */
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.nav-btn {
+  padding: 6px 8px;
+}
+
+.page-input-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: 0 8px;
+}
+
+.page-input {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  font-size: 13px;
+  text-align: center;
+  width: 40px;
+  outline: none;
+}
+
+.page-separator,
+.total-pages {
+  color: #9aa0a6;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* 工具栏右侧 */
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.zoom-btn {
+  padding: 6px 8px;
+}
+
+.zoom-display {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: 0 4px;
+}
+
+.zoom-percentage {
+  color: #e8eaed;
+  font-size: 13px;
+  font-weight: 400;
+  min-width: 35px;
+  text-align: center;
+}
+
+.fit-controls {
+  margin-left: 8px;
+}
+
+.fit-select {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #e8eaed;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.fit-select option {
+  background-color: #3a3a3a;
+  color: #e8eaed;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .toolbar-left .document-name {
+    max-width: 150px;
+  }
+  
+  .toolbar-center {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .pdf-toolbar {
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    min-height: 44px;
+  }
+  
+  .toolbar-left,
+  .toolbar-right {
+    flex: 1;
+  }
+  
+  .toolbar-center {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  
+  .document-info {
+    display: none;
+  }
+  
+  .toolbar-separator {
+    display: none;
+  }
+  
+  .fit-controls {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pdf-toolbar {
+    padding: 4px 8px;
+  }
+  
+  .toolbar-btn {
+    padding: 6px;
+    margin: 0 1px;
+  }
+  
+  .toolbar-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .page-input-container {
+    margin: 0 4px;
+    padding: 2px 6px;
+  }
+  
+  .page-input {
+    width: 35px;
+    font-size: 12px;
+  }
+  
+  .zoom-display {
+    padding: 2px 6px;
+    margin: 0 2px;
+  }
+  
+  .zoom-percentage {
+    font-size: 12px;
+    min-width: 30px;
+  }
+  
+  .fit-select {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}
